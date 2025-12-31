@@ -4,6 +4,7 @@
 import { TrendingUp } from "lucide-react"
 import {
   Label,
+  PolarAngleAxis,
   PolarGrid,
   PolarRadiusAxis,
   RadialBar,
@@ -21,6 +22,9 @@ import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 
 type ChartRadialTextProps = {
   value: number
+  maxValue?: number
+  startAngle?: number
+  endAngle?: number
   label?: string
   title?: string
   description?: string
@@ -28,6 +32,9 @@ type ChartRadialTextProps = {
 
 export function ChartRadialText({
   value,
+  maxValue = 100,
+  startAngle = 180,
+  endAngle = -70,
   label = "Value",
   title = "Radial Chart",
   description = "",
@@ -54,11 +61,17 @@ export function ChartRadialText({
         >
           <RadialBarChart
             data={chartData}
-            startAngle={0}
-            endAngle={250}
+            startAngle={startAngle}
+            endAngle={endAngle}
             innerRadius={80}
             outerRadius={110}
           >
+            <PolarAngleAxis
+              type="number"
+              domain={[0, maxValue]}
+              tick={false}
+              axisLine={false}
+            />
             <PolarGrid
               gridType="circle"
               radialLines={false}
