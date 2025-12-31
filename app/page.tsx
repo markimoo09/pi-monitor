@@ -1,4 +1,3 @@
-import Image from "next/image";
 
 export default function Home() {
   return (
@@ -12,6 +11,7 @@ export default function Home() {
 
     {/* Main Body */}
     <div>
+
       
     </div>
    </div>
