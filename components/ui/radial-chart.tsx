@@ -48,10 +48,10 @@ export function ChartRadialText({
         <CardTitle>{title}</CardTitle>
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>
-      <CardContent className="flex-1 pb-0">
+      <CardContent className="flex-1 pb-0 min-h-[250px]">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto w-full max-h-[250px] aspect-square"
         >
           <RadialBarChart
             data={chartData}
