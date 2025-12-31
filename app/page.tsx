@@ -1,5 +1,6 @@
 import { ChartRadialText } from "@/components/ui/radial-chart";
 import {MetricsDisplay} from "@/components/metrics/metrics-display"
+import {PiHoleChart} from "@/components/ui/pi-hole-chart"
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
 
     {/* Main Body */}
     <MetricsDisplay />
+    <PiHoleChart />
    </div>
   );
 }
