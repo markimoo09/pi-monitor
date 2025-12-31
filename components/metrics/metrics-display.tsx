@@ -70,7 +70,7 @@ export function MetricsDisplay() {
       <ChartRadialText
         value={metrics.usedRam}
         maxValue={metrics.totalRam}
-        label="GB Used"
+        label="MB Used"
         title="RAM Usage"
         description="The total RAM usage"
       />
