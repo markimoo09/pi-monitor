@@ -62,7 +62,7 @@ export function MetricsDisplay() {
 
       <ChartRadialText
         value={metrics.cpuUsage}
-        label="CPU Usage"
+        label="% Usage"
         title="CPU Usage"
         description="The utilization of the CPU"
       />
