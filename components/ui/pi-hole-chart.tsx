@@ -7,41 +7,72 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 
-const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
-]
+type PiHoleHistoryEntry = {
+  timestamp: number
+  cached?: number
+  blocked?: number
+  forwarded?: number
+  total?: number
+}
 
 const chartConfig = {
-  desktop: {
-    label: "Desktop",
-    color: "#2563eb",
+  cached: {
+    label: "Cached",
+    color: "var(--chart-1)",
   },
-  mobile: {
-    label: "Mobile",
-    color: "#60a5fa",
+  blocked: {
+    label: "Blocked",
+    color: "var(--chart-2)",
+  },
+  forwarded: {
+    label: "Forwarded",
+    color: "var(--chart-3)",
   },
 } satisfies ChartConfig
 
-export function PiHoleChart() {
+type PiHoleChartProps = {
+  data: PiHoleHistoryEntry[]
+}
+
+const formatHour = (timestamp: number) =>
+  new Date(timestamp * 1000).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+
+export function PiHoleChart({ data }: PiHoleChartProps) {
   return (
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-      <BarChart accessibilityLayer data={chartData}>
+      <BarChart accessibilityLayer data={data}>
         <CartesianGrid vertical={false} />
         <XAxis
-          dataKey="month"
+          dataKey="timestamp"
           tickLine={false}
           tickMargin={10}
           axisLine={false}
-          tickFormatter={(value) => value.slice(0, 3)}
+          tickFormatter={(value) =>
+            typeof value === "number" ? formatHour(value) : value
+          }
         />
 
-        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        <Bar
+          dataKey="cached"
+          fill="var(--color-cached)"
+          radius={4}
+          stackId="queries"
+        />
+        <Bar
+          dataKey="blocked"
+          fill="var(--color-blocked)"
+          radius={4}
+          stackId="queries"
+        />
+        <Bar
+          dataKey="forwarded"
+          fill="var(--color-forwarded)"
+          radius={4}
+          stackId="queries"
+        />
       </BarChart>
     </ChartContainer>
   )
