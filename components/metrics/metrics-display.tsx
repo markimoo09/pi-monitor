@@ -10,7 +10,7 @@ type Metrics = {
   usedRam: number
 }
 
-export function MetricsDispaly() {
+export function MetricsDisplay() {
   const [metrics, setMetrics] = useState<Metrics | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -24,7 +24,13 @@ export function MetricsDispaly() {
         
         const metricData = await res.json()
         if(active) {
-          setMetrics(metricData.data)
+          const formattedData = {
+            cpuTemp: Math.round(metricData.data.cpuTemp),
+            cpuUsage: Math.round(metricData.data.cpuUsage * 100),
+            totalRam: Math.round(metricData.data.totalRam / 1024 / 1024),
+            usedRam: Math.round(metricData.data.usedRam / 1024 / 1024),
+          }
+          setMetrics(formattedData)
         }
       }
       catch(error) {

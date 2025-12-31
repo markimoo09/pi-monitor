@@ -1,4 +1,5 @@
 import { ChartRadialText } from "@/components/ui/radial-chart";
+import {MetricsDisplay} from "@/components/metrics/metrics-display"
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
     </div>
 
     {/* Main Body */}
-
+    <MetricsDisplay />
    </div>
   );
 }
