@@ -10,9 +10,9 @@ export async function GET() {
     const ram = await si.mem()
 
     const totalRam = ram.total
-    const usedRam = ram.used
-    
-    return Response.json({ status: "success", data: {cpuTemp: cpuTemp.main, cpuUsage: cpuUsage.avgLoad, totalRam: totalRam, usedRam: usedRam}}, { status: 200 })
+    const usedRam = ram.total - ram.available
+
+    return Response.json({ status: "success", data: {cpuTemp: cpuTemp.main, cpuUsage: cpuUsage.currentLoad, totalRam: totalRam, usedRam: usedRam}}, { status: 200 })
   }
   catch(error) {
     return Response.json({ status: "error", message: "Failed to fetch metrics" }, { status: 500 })

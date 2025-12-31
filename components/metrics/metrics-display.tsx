@@ -26,7 +26,7 @@ export function MetricsDisplay() {
         if(active) {
           const formattedData = {
             cpuTemp: Math.round(metricData.data.cpuTemp),
-            cpuUsage: Math.round(metricData.data.cpuUsage * 100),
+            cpuUsage: Math.round(metricData.data.cpuUsage),
             totalRam: Math.round(metricData.data.totalRam / 1024 / 1024),
             usedRam: Math.round(metricData.data.usedRam / 1024 / 1024),
           }
