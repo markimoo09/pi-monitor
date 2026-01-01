@@ -1,3 +1,5 @@
+import { NextResponse } from "next/server";
+
 const password = process.env.PI_HOLE_PASSWORD;
 const baseApiPath = process.env.PI_BASE_API_ENDPOINT;
 const authEndpoint = `${baseApiPath}auth`;
@@ -16,14 +18,27 @@ export async function POST(request: Request) {
     });
   
     if (!res.ok) {
-      return Response.json({ status: "error", message: "Invalid password" }, { status: 401 });
+      return NextResponse.json({ status: "error", message: "Invalid password" }, { status: 401 });
     }
   
     const data = await res.json();
     const sid = data.session.sid;
-    return Response.json({ status: "success", data: { sid: sid } }, { status: 200 });
+    const response = NextResponse.json({ status: "success", data: { sid: sid } }, { status: 200 });
+
+    response.cookies.set({
+      name: "sid",
+      value: sid,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 24,
+      path: "/",
+    });
+    
+    return response;
+
    
   } catch(error) {
-    return Response.json({ status: "error", message: "Failed to authenticate" }, { status: 500 });
+    return NextResponse.json({ status: "error", message: "Failed to authenticate" }, { status: 500 });
   }
 }

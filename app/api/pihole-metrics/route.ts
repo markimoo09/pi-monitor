@@ -1,4 +1,5 @@
-const apiEndpoint = "http://pi.hole:80/api/history"
+const baseApiPath = process.env.PI_BASE_API_ENDPOINT;
+const apiEndpoint = `${baseApiPath}history`;
 const sid = "jHIuAHBoXQd+X0DvuN8cOg=" //Test key will be updated later
 
 export const runtime = "nodejs"
