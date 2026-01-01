@@ -1,6 +1,8 @@
+import { NextResponse } from "next/server";
+import { authenticatedRequest } from "@/app/lib/request-interceptor";
+
 const baseApiPath = process.env.PI_BASE_API_ENDPOINT;
 const apiEndpoint = `${baseApiPath}history`;
-const sid = "jHIuAHBoXQd+X0DvuN8cOg=" //Test key will be updated later
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -23,27 +25,38 @@ type HistoryBucket = {
 
 export async function GET() {
   try {
-    const res = await fetch(apiEndpoint, {
-      headers: { "X-FTL-SID": sid },
-    })
+    const { response, sid, refreshed } = await authenticatedRequest(apiEndpoint, {})
 
-    if (!res.ok) {
-      return Response.json(
-        { status: "error", message: "Pi-hole response error" },
-        { status: res.status }
-      )
+    if (!response.ok) {
+      return Response.json({ status: "error", message: "Pi-hole response error" }, { status: response.status })
     }
 
-    const queryHistory = await res.json()
+    const queryHistory = await response.json()
     const history: HistoryEntry[] = Array.isArray(queryHistory?.history)
       ? queryHistory.history
       : []
 
     if (history.length === 0) {
-      return Response.json({
+      const payload = {
         status: "success",
         data: { interval: 3600, history: [] },
-      })
+      }
+
+      if (refreshed && sid) {
+        const response = NextResponse.json(payload)
+        response.cookies.set({
+          name: "sid",
+          value: sid,
+          httpOnly: true,
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
+          maxAge: 60 * 60 * 24,
+          path: "/",
+        })
+        return response
+      }
+
+      return Response.json(payload)
     }
 
     const timestamps = history
@@ -80,13 +93,29 @@ export async function GET() {
       bucket.forwarded += entry.forwarded ?? 0
     }
 
-    return Response.json({
+    const payload = {
       status: "success",
       data: {
         interval: 3600,
         history: Array.from(buckets.values()),
       },
-    })
+    }
+
+    if (refreshed && sid) {
+      const response = NextResponse.json(payload)
+      response.cookies.set({
+        name: "sid",
+        value: sid,
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 60 * 60 * 24,
+        path: "/",
+      })
+      return response
+    }
+
+    return Response.json(payload)
 
   } catch(error) {
     return Response.json({ status: "error", message: "Failed to fetch Pi-hole metrics" }, { status: 500 })
