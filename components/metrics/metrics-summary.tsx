@@ -67,8 +67,8 @@ export function MetricsSummary() {
       </Card>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Blocked Queries</CardTitle>
-          <CardDescription>The number of blocked queries</CardDescription>
+          <CardTitle>Blocked Ads</CardTitle>
+          <CardDescription>The number of blocked ads</CardDescription>
         </CardHeader>
         <CardContent className="pt-0">
           <p className="text-3xl font-semibold tracking-tight tabular-nums">
@@ -79,7 +79,7 @@ export function MetricsSummary() {
       <Card className="w-full">
         <CardHeader>
           <CardTitle>Percent Blocked</CardTitle>
-          <CardDescription>The percentage of blocked queries</CardDescription>
+          <CardDescription>The percentage of blocked ads</CardDescription>
         </CardHeader>
         <CardContent className="pt-0">
           <p className="text-3xl font-semibold tracking-tight tabular-nums">
