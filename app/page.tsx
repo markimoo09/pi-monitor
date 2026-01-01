@@ -4,7 +4,7 @@ import { MetricsSummary } from "@/components/metrics/metrics-summary"
 
 export default function Home() {
   return (
-   <div className="flex flex-col h-screen py-12 px-16 lg:px-34 gap-6">
+   <div className="flex flex-col h-screen py-12 px-16 lg:px-40 gap-6">
     {/* Header */}
     <div className="flex flex-row space-x-4 items-center">
       <h1 className="text-4xl font-bold">Pi Monitor Dashboard</h1>

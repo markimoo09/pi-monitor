@@ -53,34 +53,44 @@ export function MetricsSummary() {
   if (error) return <div>Error: {error}</div>
 
   return (
-    <div className="grid w-full gap-4 md:grid-cols-3 auto-rows-[minmax(250px,1fr)]">
-      <Card>
+    <div className="flex flex-row space-x-4 ">
+      <Card className="w-full">
         <CardHeader>
           <CardTitle>Total Queries</CardTitle>
           <CardDescription>The total number of queries</CardDescription>
         </CardHeader>
-        <CardContent>
-          <p>{summary.totalQueries}</p>
+        <CardContent className="pt-0">
+          <p className="text-3xl font-semibold tracking-tight tabular-nums">
+            {summary.totalQueries.toLocaleString()}
+          </p>
         </CardContent>
       </Card>
-      <Card>
+      <Card className="w-full">
         <CardHeader>
           <CardTitle>Blocked Queries</CardTitle>
           <CardDescription>The number of blocked queries</CardDescription>
         </CardHeader>
-        <CardContent>
-          <p>{summary.blockedQueries}</p>
+        <CardContent className="pt-0">
+          <p className="text-3xl font-semibold tracking-tight tabular-nums">
+            {summary.blockedQueries.toLocaleString()}
+          </p>
         </CardContent>
       </Card>
-      <Card>
+      <Card className="w-full">
         <CardHeader>
           <CardTitle>Percent Blocked</CardTitle>
           <CardDescription>The percentage of blocked queries</CardDescription>
         </CardHeader>
-        <CardContent>
-          <p>{summary.percentBlocked}%</p>
+        <CardContent className="pt-0">
+          <p className="text-3xl font-semibold tracking-tight tabular-nums">
+            {summary.percentBlocked.toFixed(1)}
+            <span className="text-muted-foreground text-base font-medium">
+              %
+            </span>
+          </p>
         </CardContent>
       </Card>
     </div>
+
   )
 }
