@@ -11,7 +11,7 @@ export async function authenticatedRequest(path: string, init: RequestInit) {
   const cookiesStore = cookies()
   let sid = (await cookiesStore).get("sid")?.value;
 
-  const authenticatedFetch = async(sidValue?: string): Promise<RequestResponse> => {
+  const authenticatedFetch = (sidValue?: string) =>
     fetch(path, {
       ...init,
       headers: {
@@ -21,13 +21,12 @@ export async function authenticatedRequest(path: string, init: RequestInit) {
       cache: "no-store",
     });
 
-    let response: RequestResponse = await authenticatedFetch(sidValue);
+  let response = await authenticatedFetch(sid);
 
-    if(response.response.status == 401) {
-      sid = await loginAndGetSid();
-      const refreshedResponse = await authenticatedFetch(sid);
-      return {response: refreshedResponse.response, sid: refreshedResponse.sid, refreshed: true};
-    }
-    return response;
+  if(response.status == 401) {
+    sid = await loginAndGetSid();
+    response = await authenticatedFetch(sid);
+    return {response, sid, refreshed: true};
   }
+  return {response, sid, refreshed: false};
 }
