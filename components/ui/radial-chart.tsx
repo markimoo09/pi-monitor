@@ -49,22 +49,22 @@ export function ChartRadialText({
   } satisfies ChartConfig
 
   return (
-    <Card className="flex flex-col">
-      <CardHeader className="items-center pb-0">
+    <Card className="flex flex-col gap-4 py-4">
+      <CardHeader className="items-center px-4 pb-0">
         <CardTitle>{title}</CardTitle>
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>
-      <CardContent className="flex-1 pb-0 min-h-[250px]">
+      <CardContent className="px-4 pb-4 pt-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto w-full max-h-[250px] aspect-square"
+          className="mx-auto h-[180px] w-full max-h-[180px] aspect-square"
         >
           <RadialBarChart
             data={chartData}
             startAngle={startAngle}
             endAngle={endAngle}
-            innerRadius={80}
-            outerRadius={110}
+            innerRadius={60}
+            outerRadius={90}
           >
             <PolarAngleAxis
               type="number"
@@ -77,7 +77,7 @@ export function ChartRadialText({
               radialLines={false}
               stroke="none"
               className="first:fill-muted last:fill-background"
-              polarRadius={[86, 74]}
+              polarRadius={[66, 54]}
             />
             <RadialBar dataKey="value" background cornerRadius={10} />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
@@ -94,7 +94,7 @@ export function ChartRadialText({
                         <tspan
                           x={viewBox.cx}
                           y={viewBox.cy}
-                          className="fill-foreground text-4xl font-bold"
+                          className="fill-foreground text-3xl font-bold"
                         >
                           {value.toLocaleString()}
                         </tspan>

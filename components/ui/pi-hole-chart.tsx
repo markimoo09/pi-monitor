@@ -81,19 +81,19 @@ export function PiHoleChart({ data }: PiHoleChartProps) {
             <Bar
               dataKey="cached"
               fill="var(--color-cached)"
-              radius={4}
+              radius={0}
               stackId="queries"
             />
             <Bar
               dataKey="blocked"
               fill="var(--color-blocked)"
-              radius={4}
+              radius={0}
               stackId="queries"
             />
             <Bar
               dataKey="forwarded"
               fill="var(--color-forwarded)"
-              radius={4}
+              radius={0}
               stackId="queries"
             />
           </BarChart>
