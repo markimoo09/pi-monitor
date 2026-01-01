@@ -1,5 +1,6 @@
 import { MetricsDisplay } from "@/components/metrics/metrics-display"
 import { PiHoleMetricsDisplay } from "@/components/metrics/pihole-metrics-display"
+import { MetricsSummary } from "@/components/metrics/metrics-summary"
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
 
     {/* Main Body */}
     <MetricsDisplay />
+    <MetricsSummary />
     <PiHoleMetricsDisplay />
    </div>
   );
